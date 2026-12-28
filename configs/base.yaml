@@ -1,0 +1,17 @@
+seed: 42
+dataset: BBBC021
+# Choose plates/compounds from metadata first; full set is ~41 GB.
+subset:
+  moa_classes: 10        # target 8-12 best-represented classes
+  plates: []             # fill after EDA
+split:
+  strategy: compound_disjoint
+  fractions: [0.70, 0.15, 0.15]
+model:
+  backbone: resnet18     # pretrained; try efficientnet_b0 as comparison
+  input_channels: 3      # DNA, F-actin, beta-tubulin — keep separate
+  image_size: 224
+training:
+  stage1_epochs_head_only: 5
+  stage2_epochs_finetune: 15
+  seeds: [42, 43, 44]
