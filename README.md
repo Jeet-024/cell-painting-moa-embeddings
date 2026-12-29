@@ -7,6 +7,11 @@ MCF-7 cells treated with 113 small molecules, imaged in 3 fluorescence
 channels (DNA, F-actin, beta-tubulin) - BBBC021, Broad Bioimage Benchmark
 Collection: https://bbbc.broadinstitute.org/BBBC021
 
+Only 38 of those compounds carry a mechanism label, so this project uses
+those 38 compounds across 12 MoA classes. One replicate plate per compound
+group gives 408 labelled fields of view from 17 of the 55 plates. DMSO and
+taxol 0.3 uM are plate controls, not classes to predict.
+
 ## Evaluation design (read this first)
 
 Evaluation is **compound-disjoint**: all images of a compound (every well,
@@ -31,8 +36,7 @@ mean ± sd over seeds; kNN MoA retrieval precision@k for embedding quality.
 ## Reproduce
 
 ```bash
-make data       # download metadata + chosen plate subset (not all 55 archives)
-make baseline   # pretrained embeddings + logistic regression
+make data       # download metadata (a few MB) and build data/manifest.csv
 make test       # split-leakage tests
 ```
 

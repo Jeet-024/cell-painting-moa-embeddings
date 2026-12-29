@@ -1,15 +1,35 @@
 seed: 42
 dataset: BBBC021
-# Choose plates/compounds from metadata first; full set is ~41 GB.
+# Only 38 of 113 compounds carry an MoA label. One replicate plate per
+# compound group keeps all 38 compounds / 12 classes: 17 plates, 408
+# labelled fields of view. Full set is 55 plates, ~41 GB.
 subset:
-  moa_classes: 10        # target 8-12 best-represented classes
-  plates: []             # fill after EDA
+  moa_classes: 12
+  compounds: 38
+  plates:
+    - Week1_22123
+    - Week1_22361
+    - Week2_24121
+    - Week2_24361
+    - Week3_25421
+    - Week3_25681
+    - Week4_27481
+    - Week4_27801
+    - Week5_28901
+    - Week6_31641
+    - Week7_34341
+    - Week7_34661
+    - Week8_38203
+    - Week8_38341
+    - Week9_39206
+    - Week9_39282
+    - Week10_40111
+  exclude_controls: [DMSO, "taxol@0.3"]  # on every plate; not classes
 split:
-  strategy: compound_disjoint
-  fractions: [0.70, 0.15, 0.15]
+  strategy: leave_one_compound_out
 model:
   backbone: resnet18     # pretrained; try efficientnet_b0 as comparison
-  input_channels: 3      # DNA, F-actin, beta-tubulin — keep separate
+  input_channels: 3      # DNA, F-actin, beta-tubulin, keep separate
   image_size: 224
 training:
   stage1_epochs_head_only: 5
