@@ -28,8 +28,8 @@ mean ± sd over seeds; kNN MoA retrieval precision@k for embedding quality.
 
 | Model | Split | Macro-F1 | Balanced acc. | Notes |
 |---|---|---|---|---|
-| Pretrained ResNet-18 embeddings + logistic regression | leave-one-compound-out | 0.582 | 0.572 | baseline, no training, one replicate (408 fields of view) |
-| Pretrained embeddings + kNN retrieval | leave-one-compound-out | _TBD_ (P@k) | - | |
+| Pretrained ResNet-18 embeddings + logistic regression | leave-one-compound-out | 0.584 | 0.575 | baseline, no training, one replicate (408 fields of view) |
+| Pretrained embeddings + kNN retrieval | leave-one-compound-out | P@1 0.528, P@5 0.435, P@10 0.375 | - | cosine similarity, one replicate |
 | Fine-tuned backbone | leave-one-compound-out | _TBD_ | _TBD_ | staged unfreezing |
 | Ablation: grayscale-fused input | leave-one-compound-out | _TBD_ | _TBD_ | do channels matter? |
 
@@ -40,6 +40,7 @@ make data       # download metadata (a few MB) and build data/manifest.csv
 make test       # split-leakage tests
 python3 src/embed.py     # pretrained embeddings (needs plate images)
 python3 src/baseline.py  # leave-one-compound-out baseline
+python3 src/retrieval.py # kNN MoA retrieval precision@k
 ```
 
 ## Limitations
