@@ -1,7 +1,9 @@
-numpy
-pandas
-scikit-learn
-torch
-torchvision
-matplotlib
+# Pinned to the versions used for the reported results (Google Colab, T4 GPU).
+# torch/torchvision CUDA builds: install the matching CUDA wheel for your
+# platform from pytorch.org if the default index does not resolve +cu130.
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+scikit-learn==1.6.1
+numpy==2.4.6
+Pillow==13.0.0
 pytest
