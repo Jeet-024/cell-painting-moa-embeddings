@@ -31,7 +31,7 @@ mean ± sd over seeds; kNN MoA retrieval precision@k for embedding quality.
 | Pretrained ResNet-18 embeddings + logistic regression | leave-one-compound-out | 0.584 | 0.575 | baseline, no training, one replicate (408 fields of view) |
 | Pretrained embeddings + kNN retrieval | leave-one-compound-out | P@1 0.528, P@5 0.435, P@10 0.375 | - | cosine similarity, one replicate |
 | Fine-tuned backbone (layer4 + head) | leave-one-compound-out | 0.748 | 0.740 | 8 epochs, AdamW 1e-4, one replicate |
-| Ablation: grayscale-fused input | leave-one-compound-out | _TBD_ | _TBD_ | do channels matter? |
+| Ablation: grayscale-fused input | leave-one-compound-out | 0.586 | 0.571 | channels fused; pretrained features barely use channel identity |
 
 ## Reproduce
 
@@ -42,6 +42,7 @@ python3 src/embed.py     # pretrained embeddings (needs plate images)
 python3 src/baseline.py  # leave-one-compound-out baseline
 python3 src/retrieval.py # kNN MoA retrieval precision@k
 python3 src/finetune.py  # fine-tune layer4+head, LOCO (needs GPU + images)
+python3 src/ablation_grayscale.py  # grayscale ablation (needs GPU + images)
 ```
 
 ## Limitations
